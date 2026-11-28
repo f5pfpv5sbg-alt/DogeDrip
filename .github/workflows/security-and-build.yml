@@ -1,8 +1,8 @@
 name: Security and Build Checks
 
 on:
+  # Run checks for every PR target branch, including stacked PRs.
   pull_request:
-    branches: [main]
   push:
     branches: [main]
 
@@ -26,6 +26,7 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: 22
+          cache: npm
 
       - name: Install dependencies
         run: npm install --no-audit --no-fund
