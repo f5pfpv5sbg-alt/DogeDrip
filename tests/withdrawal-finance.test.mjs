@@ -204,3 +204,9 @@ test("historical DEMO withdrawals 1 and 2 are excluded from real financial audit
   assert.ok(refundCheck.includes("w.id NOT IN (1, 2)"));
   assert.ok(approvedCheck.includes("id NOT IN (1, 2)"));
 });
+
+test("launch plan keeps VIP free wheel spins aligned with the configured two-spin allowance", () => {
+  const vip = worker.match(/VIP:\s*\{[\s\S]*?free_wheel_spins:\s*(\d+)/);
+  assert.ok(vip, "VIP plan configuration must exist");
+  assert.equal(Number(vip[1]), 2);
+});
