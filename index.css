@@ -487,3 +487,47 @@ html:not([data-theme="light"]) aside > div:first-child > :where(button, a)[class
     transition: none;
   }
 }
+
+
+/* One larger Santa hat on the dashboard brand mark only. */
+html:not([data-theme="light"]) header.sticky > div > div:first-child > div:first-child {
+  position: relative;
+  isolation: isolate;
+}
+
+html:not([data-theme="light"]) header.sticky > div > div:first-child > div:first-child::before {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  width: 25px;
+  height: 26px;
+  top: -17px;
+  left: 8px;
+  background: linear-gradient(145deg, #ff536b 0%, #c9183b 78%);
+  clip-path: polygon(7% 100%, 100% 100%, 75% 0);
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.65));
+  pointer-events: none;
+}
+
+html:not([data-theme="light"]) header.sticky > div > div:first-child > div:first-child::after {
+  content: "";
+  position: absolute;
+  z-index: 6;
+  width: 24px;
+  height: 6px;
+  top: 4px;
+  left: 5px;
+  border-radius: 6px;
+  background: #fff5f6;
+  box-shadow: 18px -18px 0 -1px #fff5f6;
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-theme="light"]) header.sticky > div > div:first-child > div:first-child::before,
+  html:not([data-theme="light"]) header.sticky > div > div:first-child > div:first-child::after {
+    animation: none;
+  }
+}
