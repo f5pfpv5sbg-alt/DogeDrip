@@ -49,27 +49,21 @@ body {
 }
 
 
-/* Full-screen Matrix-inspired pink code rain */
+/* Subtle animated snowfall replaces the old binary-code background. */
 @media (prefers-reduced-motion: no-preference) {
   body::after {
-    content: "01011001 10100110 01001101 11010010 00110101 10110100 01101001 10010110 01011010 10100101 11001010 00101101 10110010 01010110 11010001 00110110 10101100 01001011 11010100 00101110 10110001 01101010 10010101 01011001 10100110 01001101 11010010 00110101 10110100 01101001 10010110 01011010 10100101 11001010 00101101 10110010 01010110 11010001 00110110 10101100 01001011 11010100 00101110 10110001 01101010 10010101 01011001 10100110 01001101 11010010 00110101 10110100 01101001 10010110 01011010 10100101 11001010 00101101 10110010 01010110 11010001 00110110 10101100 01001011 11010100 00101110 10110001 01101010 10010101 01011001 10100110 01001101 11010010 00110101 10110100 01101001 10010110 01011010 10100101 11001010 00101101 10110010 01010110 11010001 00110110 10101100 01001011 11010100 00101110 10110001 01101010 10010101";
+    content: "";
     position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    inset: -10% 0 0;
     z-index: 0;
     pointer-events: none;
-    overflow: hidden;
-    color: rgba(244, 166, 193, 0.34);
-    font: 700 12px/2.5 ui-monospace, SFMono-Regular, Menlo, monospace;
-    letter-spacing: 7px;
-    word-spacing: 14px;
-    writing-mode: vertical-rl;
-    text-orientation: upright;
-    white-space: normal;
-    opacity: 0.9;
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
-    animation: dogedrip-code-fall 22s linear infinite;
+    opacity: 0.28;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cg stroke='%23ffffff' stroke-width='1.5' stroke-linecap='round' fill='none'%3E%3Cpath d='M18 5v26M6.7 11.5l22.6 13M6.7 24.5l22.6-13M18 5l-3 4m3-4 3 4M18 31l-3-4m3 4 3-4M6.7 11.5l5 .2m-5-.2 1.8 4.5m21.8 7.3-5-.2m5 .2-1.8-4.5M6.7 24.5l1.8-4.5m-1.8 4.5 5-.2m18.9-13-1.8 4.5m1.8-4.5-5 .2'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7' stroke='%23F4A6C1' stroke-width='1.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+    background-size: 150px 150px, 230px 230px;
+    background-position: 12px 4px, 80px 55px;
+    animation: dogedrip-snow-fall 26s linear infinite;
   }
 
   #root {
@@ -77,28 +71,23 @@ body {
     z-index: 1;
   }
 
-  @keyframes dogedrip-code-fall {
-    from { transform: translateY(-8%); }
-    to { transform: translateY(8%); }
+  @keyframes dogedrip-snow-fall {
+    from { transform: translate3d(0, -3%, 0); }
+    to { transform: translate3d(18px, 7%, 0); }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   body::after {
-    content: "01011001 10100110 01001101 11010010 00110101 10110100 01101001 10010110 01011010 10100101 11001010 00101101 10110010 01010110 11010001 00110110 10101100 01001011 11010100 00101110 10110001 01101010 10010101 01011001 10100110 01001101 11010010 00110101 10110100 01101001 10010110 01011010 10100101 11001010 00101101 10110010 01010110 11010001 00110110 10101100 01001011 11010100 00101110 10110001 01101010 10010101";
+    content: "";
     position: fixed;
     inset: 0;
-    width: 100%;
-    height: 100%;
     z-index: 0;
     pointer-events: none;
-    overflow: hidden;
-    color: rgba(244, 166, 193, 0.24);
-    font: 700 11px/2.8 ui-monospace, monospace;
-    letter-spacing: 6px;
-    word-spacing: 12px;
-    writing-mode: vertical-rl;
-    text-orientation: upright;
+    opacity: 0.18;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M18 5v26M6.7 11.5l22.6 13M6.7 24.5l22.6-13' stroke='%23ffffff' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-size: 170px 170px;
   }
 
   #root {
@@ -106,7 +95,6 @@ body {
     z-index: 1;
   }
 }
-
 
 /* Clear keyboard focus for accessible navigation and forms */
 :where(a, button, input, select, textarea, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
@@ -597,4 +585,26 @@ header.sticky > div > div:first-child > div:first-child::after {
   overflow: visible;
   filter: drop-shadow(0 3px 3px rgba(0,0,0,.65));
   pointer-events: none;
+}
+
+
+/* Snowflakes are the only full-page decorative overlay; no binary text or numbers. */
+html:not([data-theme="light"]) body::after {
+  content: "" !important;
+  display: block !important;
+  position: fixed;
+  inset: -10% 0 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.25;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cg stroke='%23ffffff' stroke-width='1.5' stroke-linecap='round' fill='none'%3E%3Cpath d='M18 5v26M6.7 11.5l22.6 13M6.7 24.5l22.6-13M18 5l-3 4m3-4 3 4M18 31l-3-4m3 4 3-4M6.7 11.5l5 .2m-5-.2 1.8 4.5m21.8 7.3-5-.2m5 .2-1.8-4.5M6.7 24.5l1.8-4.5m-1.8 4.5 5-.2m18.9-13-1.8 4.5m1.8-4.5-5 .2'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7' stroke='%23F4A6C1' stroke-width='1.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+  background-size: 150px 150px, 230px 230px;
+  background-position: 12px 4px, 80px 55px;
+  animation: dogedrip-snow-fall 26s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-theme="light"]) body::after { animation: none; }
 }
