@@ -586,14 +586,14 @@ header.sticky > div > div:first-child > div:first-child::after {
 }
 .holiday-nav-icon::before,
 .holiday-nav-icon::after { content: none !important; display: none !important; }
-.holiday-brand-area { position: relative; }
+.holiday-brand-hat { position: relative; overflow: visible !important; }
 .holiday-santa-hat {
   position: absolute;
   z-index: 30;
-  width: 92px;
-  height: 63px;
-  left: -9px;
-  top: -20px;
+  width: 76px;
+  height: 54px;
+  left: -17px;
+  top: -37px;
   overflow: visible;
   filter: drop-shadow(0 3px 3px rgba(0,0,0,.65));
   pointer-events: none;
