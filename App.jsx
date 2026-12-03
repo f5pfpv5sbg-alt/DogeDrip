@@ -3842,14 +3842,14 @@ export default function App() {
 
       <header className="bg-black border-b border-slate-800 sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="holiday-brand-area relative flex items-center space-x-3">
-            <svg className="holiday-santa-hat" viewBox="0 0 112 76" aria-hidden="true">
+          <div className="flex items-center space-x-3">
+            <div className="holiday-brand-hat relative bg-[#F4A6C1]/10 p-2 rounded-xl border border-[#F4A6C1]/20 text-[#F4A6C1]">
+              <svg className="holiday-santa-hat" viewBox="0 0 112 76" aria-hidden="true">
               <path d="M13 48 C24 28 48 10 83 7 C78 22 81 36 98 46 C76 48 39 53 13 48Z" fill="#D7193F" stroke="#9E102D" strokeWidth="2.5" strokeLinejoin="round"/>
               <path d="M79 8 C84 3 91 4 94 10 C97 16 91 21 85 18 C80 16 77 12 79 8Z" fill="#FFF8FA" stroke="#E8DDE1" strokeWidth="2"/>
               <path d="M9 47 C30 43 69 40 101 45 C108 47 109 54 103 58 C77 55 34 60 12 57 C4 56 3 50 9 47Z" fill="#FFF8FA" stroke="#E8DDE1" strokeWidth="2"/>
               <path d="M18 49 C39 46 68 45 91 47" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" opacity=".75"/>
             </svg>
-            <div className="holiday-brand-hat relative bg-[#F4A6C1]/10 p-2 rounded-xl border border-[#F4A6C1]/20 text-[#F4A6C1]">
               <Shield className="w-6 h-6" />
             </div>
 
