@@ -272,3 +272,72 @@ html:not([data-theme="light"]) :where([class*="border-[#F4A6C1]"]) {
 html[data-theme="light"] #root::after {
   display: none;
 }
+
+
+/* Christmas polish: warm festive lights and a small seasonal detail on the brand mark. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-theme="light"]) header.sticky {
+    position: sticky;
+    isolation: isolate;
+    background:
+      linear-gradient(90deg, rgba(12, 67, 43, 0.22), transparent 34%, rgba(120, 22, 42, 0.2)),
+      rgba(0, 0, 0, 0.94);
+    border-bottom-color: rgba(244, 166, 193, 0.22);
+  }
+
+  html:not([data-theme="light"]) header.sticky::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    pointer-events: none;
+    background:
+      radial-gradient(circle, #f4a6c1 0 2px, transparent 3px) 0 0 / 58px 5px repeat-x,
+      radial-gradient(circle, #70d6a0 0 2px, transparent 3px) 29px 0 / 58px 5px repeat-x;
+    filter: drop-shadow(0 0 4px rgba(244, 166, 193, 0.65));
+    animation: dogedrip-holiday-lights 3.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes dogedrip-holiday-lights {
+    from { opacity: 0.55; }
+    to { opacity: 1; }
+  }
+}
+
+html:not([data-theme="light"]) header.sticky > div > div:first-child > div:first-child {
+  position: relative;
+  box-shadow: 0 0 18px rgba(244, 166, 193, 0.12), 0 0 18px rgba(20, 120, 75, 0.1);
+}
+
+html:not([data-theme="light"]) header.sticky > div > div:first-child > div:first-child::after {
+  content: "✦";
+  position: absolute;
+  top: -9px;
+  right: -7px;
+  color: #f4a6c1;
+  font-size: 13px;
+  line-height: 1;
+  text-shadow: 0 0 7px rgba(244, 166, 193, 0.9);
+  pointer-events: none;
+}
+
+html:not([data-theme="light"]) main :where(.rounded-2xl.border, .rounded-xl.border) {
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+@media (hover: hover) {
+  html:not([data-theme="light"]) main :where(.rounded-2xl.border, .rounded-xl.border):hover {
+    border-color: rgba(244, 166, 193, 0.34);
+    box-shadow: 0 8px 28px rgba(10, 75, 48, 0.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-theme="light"]) header.sticky::before {
+    animation: none;
+    opacity: 0.8;
+  }
+}
