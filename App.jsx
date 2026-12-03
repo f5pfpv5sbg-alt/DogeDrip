@@ -3904,7 +3904,7 @@ export default function App() {
               onClick={() => setActiveTab('profile')}
               className={tabBtnCls('profile')}
             >
-              <UserCircle className="w-4 h-4" />
+              <span className="holiday-nav-icon"><UserCircle className="w-4 h-4" /></span>
               <span>My Profile</span>
             </button>
 
@@ -3913,7 +3913,7 @@ export default function App() {
               onClick={() => setActiveTab('faucet')}
               className={tabBtnCls('faucet')}
             >
-              <RefreshCw className="w-4 h-4" />
+              <span className="holiday-nav-icon"><RefreshCw className="w-4 h-4" /></span>
               <span>Doge Faucet</span>
             </button>
 
@@ -3922,7 +3922,7 @@ export default function App() {
               onClick={() => setActiveTab('ptc')}
               className={tabBtnCls('ptc')}
             >
-              <Eye className="w-4 h-4" />
+              <span className="holiday-nav-icon"><Eye className="w-4 h-4" /></span>
               <span>PTC Ads</span>
             </button>
 
@@ -3931,7 +3931,7 @@ export default function App() {
               onClick={() => setActiveTab('wheel')}
               className={tabBtnCls('wheel')}
             >
-              <Sparkles className="w-4 h-4" />
+              <span className="holiday-nav-icon"><Sparkles className="w-4 h-4" /></span>
               <span>Lucky Wheel</span>
             </button>
 
@@ -3939,7 +3939,7 @@ export default function App() {
               href="/taskwall"
               className={tabBtnCls('taskwall')}
             >
-              <Ticket className="w-4 h-4" />
+              <span className="holiday-nav-icon"><Ticket className="w-4 h-4" /></span>
               <span>Taskwall</span>
               <span className="ml-auto rounded-md border border-current/30 px-2 py-1 text-[9px] font-black tracking-wider">
                 SOON
@@ -3951,7 +3951,7 @@ export default function App() {
               onClick={() => setActiveTab('plans')}
               className={tabBtnCls('plans')}
             >
-              <Crown className="w-4 h-4" />
+              <span className="holiday-nav-icon"><Crown className="w-4 h-4" /></span>
               <span>Plans &amp; Advertisements</span>
             </button>
 
