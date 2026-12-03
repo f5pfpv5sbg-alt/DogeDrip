@@ -572,3 +572,29 @@ html:not([data-theme="light"]) .holiday-brand-hat::after {
   html:not([data-theme="light"]) .holiday-brand-hat::before,
   html:not([data-theme="light"]) .holiday-brand-hat::after { animation: none; }
 }
+
+
+/* Replace experimental CSS hat fragments with one proper illustrated Santa hat. */
+.holiday-brand-hat::before,
+.holiday-brand-hat::after,
+.holiday-brand-area::before,
+.holiday-brand-area::after,
+header.sticky > div > div:first-child > div:first-child::before,
+header.sticky > div > div:first-child > div:first-child::after {
+  content: none !important;
+  display: none !important;
+}
+.holiday-nav-icon::before,
+.holiday-nav-icon::after { content: none !important; display: none !important; }
+.holiday-brand-area { position: relative; }
+.holiday-santa-hat {
+  position: absolute;
+  z-index: 30;
+  width: 92px;
+  height: 63px;
+  left: -9px;
+  top: -20px;
+  overflow: visible;
+  filter: drop-shadow(0 3px 3px rgba(0,0,0,.65));
+  pointer-events: none;
+}
