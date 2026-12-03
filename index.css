@@ -219,3 +219,56 @@ html[data-theme="light"] .shadow-black\/30 {
 html[data-theme="light"] [class~="bg-[#050505]"] {
   background-color: #ffffff !important;
 }
+
+
+/* DogeDrip holiday season: subtle Christmas atmosphere, original pink identity preserved. */
+html:not([data-theme="light"]) body {
+  background-image:
+    radial-gradient(ellipse 42rem 26rem at 8% 0%, rgba(18, 105, 66, 0.16), transparent 68%),
+    radial-gradient(ellipse 38rem 26rem at 96% 12%, rgba(153, 28, 52, 0.14), transparent 70%),
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.32) 0 1px, transparent 2px),
+    radial-gradient(circle at 76% 32%, rgba(255, 255, 255, 0.26) 0 1px, transparent 2px),
+    radial-gradient(circle at 44% 78%, rgba(255, 255, 255, 0.22) 0 1px, transparent 2px),
+    linear-gradient(145deg, #08090a 0%, #050507 48%, #090709 100%);
+  background-size: auto, auto, 190px 190px, 240px 240px, 280px 280px, auto;
+}
+
+html:not([data-theme="light"]) #root::after {
+  content: "";
+  position: fixed;
+  inset: -12% 0 0;
+  z-index: 20;
+  pointer-events: none;
+  opacity: 0.24;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.9) 0 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(255,255,255,.72) 0 1.3px, transparent 2px),
+    radial-gradient(circle, rgba(244,166,193,.8) 0 1px, transparent 1.8px);
+  background-size: 120px 150px, 190px 210px, 260px 230px;
+  background-position: 0 0, 45px 65px, 90px 20px;
+  animation: dogedrip-holiday-snow 18s linear infinite;
+}
+
+@keyframes dogedrip-holiday-snow {
+  from { transform: translate3d(0, -2%, 0); }
+  to { transform: translate3d(12px, 8%, 0); }
+}
+
+/* Festive accents for existing pink controls and borders, without changing layout. */
+html:not([data-theme="light"]) :where(button, a)[class*="bg-[#F4A6C1]"] {
+  box-shadow: 0 0 18px rgba(244, 166, 193, 0.12), 0 0 24px rgba(20, 120, 75, 0.08);
+}
+
+html:not([data-theme="light"]) :where([class*="border-[#F4A6C1]"]) {
+  border-color: rgba(244, 166, 193, 0.72);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-theme="light"]) #root::after {
+    animation: none;
+  }
+}
+
+html[data-theme="light"] #root::after {
+  display: none;
+}
